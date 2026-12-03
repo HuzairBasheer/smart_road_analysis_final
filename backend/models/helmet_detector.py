@@ -1,8 +1,20 @@
 # helmet_detector.py
 import cv2
+import os
+from pathlib import Path
 from ultralytics import YOLO
 
-model = YOLO(r"C:\Users\SONU\Documents\helmet.pt")
+_default_helmet_weights = Path(__file__).parent / "weights" / "helmet.pt"
+_legacy_helmet_weights = Path.home() / "Documents" / "helmet.pt"
+_helmet_weights = Path(os.environ.get("HELMET_MODEL_PATH", _default_helmet_weights))
+if not _helmet_weights.is_file():
+    _helmet_weights = _legacy_helmet_weights
+if not _helmet_weights.is_file():
+    raise FileNotFoundError(
+        f"Helmet model weights not found. Copy helmet.pt to {_default_helmet_weights} "
+        "or set HELMET_MODEL_PATH."
+    )
+model = YOLO(str(_helmet_weights))
 print(f"\n[HELMET MODEL] Loaded. Your model's trained classes are: {model.names}\n")
 
 

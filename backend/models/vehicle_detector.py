@@ -4,6 +4,8 @@ Handles: vehicle/person detection, traffic congestion scoring, triple-riding det
 """
 from ultralytics import YOLO
 import numpy as np
+import os
+from pathlib import Path
 
 # COCO class ids we care about
 VEHICLE_CLASSES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
@@ -13,10 +15,14 @@ MOTORCYCLE_CLASS = 3
 _model = None
 
 
-def get_model(weights="yolov8m.pt"):
+def get_model(weights=None):
     """Lazy-load the pretrained YOLO model (downloads automatically on first use)."""
     global _model
     if _model is None:
+        if weights is None:
+            bundled_weights = Path(__file__).parent / "weights" / "yolov8m.pt"
+            weights = str(bundled_weights) if bundled_weights.is_file() else "yolov8m.pt"
+        weights = os.environ.get("VEHICLE_MODEL_PATH", weights)
         _model = YOLO(weights)
     return _model
 

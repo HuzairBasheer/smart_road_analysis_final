@@ -1,6 +1,8 @@
 # plate_detector.py
 import cv2
 import numpy as np
+import os
+from pathlib import Path
 from collections import Counter
 from ultralytics import YOLO
 
@@ -18,7 +20,17 @@ try:
 except ImportError:
     pytesseract = None
 
-plate_model = YOLO(r"C:\Users\SONU\Documents\runs\detect\train-3\weights\best.pt")
+_default_plate_weights = Path(__file__).parent / "weights" / "plate_best.pt"
+_legacy_plate_weights = Path.home() / "Documents" / "runs" / "detect" / "train-3" / "weights" / "best.pt"
+_plate_weights = Path(os.environ.get("PLATE_MODEL_PATH", _default_plate_weights))
+if not _plate_weights.is_file():
+    _plate_weights = _legacy_plate_weights
+if not _plate_weights.is_file():
+    raise FileNotFoundError(
+        f"Plate model weights not found. Copy best.pt to {_default_plate_weights} "
+        "or set PLATE_MODEL_PATH."
+    )
+plate_model = YOLO(str(_plate_weights))
 
 
 def get_iou(box1, box2):

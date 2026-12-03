@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
 
-// IMPORTANT: update to match your laptop's hotspot IP (run `ipconfig` on laptop,
-// find the adapter your phone connects to - usually 192.168.137.1 with Windows
-// Mobile Hotspot).
-const String backendIP = "http://10.0.2.2:8000";
-const String baseUrl = "$backendIP";
+// Override for a physical phone with:
+// flutter build apk --dart-define=BACKEND_URL=http://192.168.137.1:8000
+// The default keeps Android emulator development working.
+const String baseUrl = String.fromEnvironment(
+  'BACKEND_URL',
+  defaultValue: 'http://10.0.2.2:8000',
+);
 
 void main() => runApp(const MyApp());
 

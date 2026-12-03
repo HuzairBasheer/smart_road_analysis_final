@@ -6,6 +6,26 @@
 3. Fill in your Roboflow keys in `start_server.bat`
 4. Double-click `start_server.bat` to run — a database file `app.db` is created automatically on first run (SQLite, no server install needed)
 
+## Demo away from your development laptop
+The Android emulator address `10.0.2.2` does not work on a physical phone. Build a phone APK with the backend address reachable on the demo network:
+
+```powershell
+flutter build apk --dart-define=BACKEND_URL=http://192.168.137.1:8000
+```
+
+Replace the example IP with the backend host's IP on the same Wi-Fi/hotspot network. The phone and backend host must be on that network, and the host must allow inbound TCP port 8000 in its firewall. Start the backend with `start_server.bat`, then check `http://<host-ip>:8000/ping` from the phone browser before opening the APK. No USB or `adb reverse` is needed after installing this build.
+
+**Important:** the backend needs its model weights, Python dependencies, and (for OCR) Tesseract. The model weights are not included in Git. The helper below prepares a portable copy from the active model files currently found in this workspace.
+
+### Prepare model files for another laptop
+1. On this laptop, double-click `backend/prepare_demo_models.bat`.
+2. It copies the plate, helmet, and vehicle model weights into `backend/models/weights/`.
+3. Copy the whole project folder, including `backend/models/weights/`, to the other laptop using a USB drive.
+4. Install Python requirements and Tesseract on that laptop, then run `backend/start_server.bat`.
+5. Keep the other laptop and phone on the same Wi-Fi/hotspot, and build the APK with that host's IP as shown above.
+
+The helper uses the trained plate checkpoint at `Documents/runs/detect/train-3/weights/best.pt` and helmet checkpoint at `Documents/runs/detect/runs/helmet_detection/weights/helmet.pt`. The phone APK still needs a reachable backend; analysis runs on the backend host.
+
 ## Flutter setup
 1. In your Flutter project, add to `pubspec.yaml` dependencies:
 ```yaml

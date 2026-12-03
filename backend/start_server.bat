@@ -1,4 +1,8 @@
 @echo off
 cd /d "%~dp0"
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+if exist ".venv\Scripts\uvicorn.exe" (
+  ".venv\Scripts\uvicorn.exe" main:app --host 0.0.0.0 --port 8000
+) else (
+  uvicorn main:app --host 0.0.0.0 --port 8000
+)
 pause

@@ -1,0 +1,21 @@
+SMART ROAD ANALYSIS — BACKEND DEMO KIT
+
+This kit contains the Python backend and its three YOLO model files. It does not contain a buildable Flutter Android project or a new phone APK.
+
+ON THE FRIEND'S WINDOWS LAPTOP
+1. Copy/extract the whole kit to a normal folder (not inside Downloads if Windows blocks scripts).
+2. Install Python 3.11 from python.org. During setup, select "Add python.exe to PATH".
+3. Connect that laptop to the internet, then double-click backend\setup_demo_pc.bat. This downloads Python packages and can take a while.
+4. When setup says complete, double-click backend\start_server.bat and leave its black window open.
+5. Find the laptop Wi-Fi IPv4 address with ipconfig. Phone and laptop must be on the same Wi-Fi or phone hotspot.
+6. On the laptop, open http://127.0.0.1:8000/ping. Expect {"status":"ok"}. If Windows Firewall asks, allow Python on Private networks only.
+
+PHONE CONNECTION WARNING
+The installed APK may still point to 10.0.2.2, which is only for an Android emulator. It needs a phone build configured with the friend's laptop IPv4 address, for example http://192.168.137.1:8000. The folder supplied here has only Flutter library source files; it has no pubspec.yaml, Android folder, or Gradle wrapper, so it cannot build an APK by itself.
+
+If the phone browser can open http://LAPTOP-IP:8000/ping but the app cannot reach its backend, the installed APK needs rebuilding from the complete Flutter project with that IP. Do not spend presentation time reinstalling Python packages or debugging: test the full setup before leaving if possible.
+
+MODEL FILES
+backend\models\weights\plate_best.pt   trained plate detector
+backend\models\weights\helmet.pt       trained helmet detector
+backend\models\weights\yolov8m.pt      general vehicle detector
